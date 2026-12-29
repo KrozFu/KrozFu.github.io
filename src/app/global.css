@@ -1,0 +1,162 @@
+@import 'tailwindcss';
+@import '../styles/brand.generated.css';
+@import 'fumadocs-ui/css/lib/base.css';
+@import 'fumadocs-ui/css/lib/shiki.css';
+@import 'fumadocs-ui/css/generated/shared.css';
+@plugin '@fumadocs/tailwind/typography';
+
+/* Brand colors only: the default palette is off, so a class like bg-blue-500 does not exist. */
+@theme inline {
+  --color-*: initial;
+  --color-ink: var(--kzf-ink);
+  --color-surface: var(--kzf-surface);
+  --color-line: var(--kzf-line);
+  --color-muted: var(--kzf-muted);
+  --color-soft: var(--kzf-text-soft);
+  --color-white: var(--kzf-white);
+  --color-lime: var(--kzf-lime);
+  --color-lime-12: var(--kzf-lime-12);
+  --color-lime-25: var(--kzf-lime-25);
+  --color-danger: var(--kzf-danger);
+
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --tracking-label: 0.2em;
+  --tracking-tagline: var(--kzf-tagline-tracking);
+}
+
+/* Fumadocs UI (search dialog, code blocks, prose) */
+@theme static {
+  --color-fd-background: var(--kzf-ink);
+  --color-fd-foreground: var(--kzf-white);
+  --color-fd-muted: var(--kzf-surface);
+  --color-fd-muted-foreground: var(--kzf-muted);
+  --color-fd-popover: var(--kzf-surface);
+  --color-fd-popover-foreground: var(--kzf-white);
+  --color-fd-card: var(--kzf-surface);
+  --color-fd-card-foreground: var(--kzf-text-soft);
+  --color-fd-border: var(--kzf-line);
+  --color-fd-primary: var(--kzf-lime);
+  --color-fd-primary-foreground: var(--kzf-ink);
+  --color-fd-secondary: var(--kzf-surface);
+  --color-fd-secondary-foreground: var(--kzf-white);
+  --color-fd-accent: var(--kzf-line);
+  --color-fd-accent-foreground: var(--kzf-white);
+  --color-fd-ring: var(--kzf-lime);
+  --color-fd-overlay: color-mix(in srgb, var(--kzf-ink) 75%, transparent);
+  --color-fd-info: var(--kzf-muted);
+  --color-fd-warning: var(--kzf-white);
+  --color-fd-error: var(--kzf-danger);
+  --color-fd-success: var(--kzf-lime);
+  --color-fd-idea: var(--kzf-lime);
+  --color-fd-diff-add: var(--kzf-lime-12);
+  --color-fd-diff-add-symbol: var(--kzf-lime);
+  --color-fd-diff-remove: color-mix(in srgb, var(--kzf-danger) 12%, transparent);
+  --color-fd-diff-remove-symbol: var(--kzf-danger);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    /* room for the sticky header when jumping to an anchor */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply flex min-h-dvh flex-col font-sans antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--kzf-lime);
+    outline-offset: 3px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--kzf-lime);
+    color: var(--kzf-ink);
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* Outside the layers, so it wins over the typography plugin */
+.prose {
+  max-width: none;
+  color: var(--kzf-text-soft);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+
+  & :where(h2, h3, h4, h5, h6) {
+    color: var(--kzf-white);
+    scroll-margin-top: 0;
+  }
+
+  & :where(p, li, td, dd) a:not([data-card]) {
+    color: var(--kzf-lime);
+    text-decoration: underline;
+    text-decoration-color: var(--kzf-lime-25);
+    text-underline-offset: 4px;
+    font-weight: 500;
+  }
+
+  & :where(p, li, td, dd) a:not([data-card]):hover {
+    text-decoration-color: var(--kzf-lime);
+    opacity: 1;
+  }
+
+  & :where(iframe) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-block: 2rem;
+    border: 1px solid var(--kzf-line);
+    border-radius: 0.5rem;
+  }
+
+  & :where(img) {
+    border: 1px solid var(--kzf-line);
+    border-radius: 0.5rem;
+    height: auto;
+    max-width: 100%;
+  }
+}
+
+/* Keeps the text of a hero readable: dark up to the end of its column (42rem and the padding), then clear. */
+.hero-scrim {
+  background: linear-gradient(to right, var(--kzf-ink) 15%, color-mix(in srgb, var(--kzf-ink) 70%, transparent) 50%, transparent);
+
+  @media (width >= 64rem) {
+    --column-end: calc(max(0px, (100vw - 90rem) / 2) + 44rem);
+    background: linear-gradient(
+      to right,
+      var(--kzf-ink) calc(var(--column-end) - 24rem),
+      color-mix(in srgb, var(--kzf-ink) 82%, transparent) var(--column-end),
+      transparent calc(var(--column-end) + 20rem)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

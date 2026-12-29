@@ -1,0 +1,258 @@
+---
+title: "Configuración NAT y ataque con hping MikroTik"
+description: "Laboratorio en GNS3 con tres routers MikroTik: NAT, DHCP, captura con Torch y Wireshark, ataques simulados con hping3 y reglas contra SYN flood."
+kind: article
+date: 2025-01-03
+platform: "MikroTik RouterOS + GNS3"
+difficulty: medium
+tools:
+  - "`GNS3` — Network simulation"
+  - "`WinBox` — MikroTik management"
+  - "`hping3` — Network attack simulation"
+  - "`Wireshark` — Traffic capture & analysis"
+  - "`arp-scan` — Network host discovery"
+facts:
+  - label: "Tema"
+    value: "Network Security & Attack Simulation"
+---
+
+## Configuración de la topología de red [#configuracion-de-la-topologia-de-red]
+
+Se importaron tres routers Mikrotik con la versión 7.11.2, utilizando GNS3 para establecer la conexión y simular su funcionamiento. Conforme a la topología definida, se configuraron los tres routers, cada uno con su respectiva subred de conexión, manejando la interfaz de WAN para salir a internet y una interfaz de LAN para el manejo local de los dispositivo a utilizar en este laboratorio.
+
+![Topología de red en GNS3: router R1 conectado a la nube y al switch S1, que une a Win10, R2 y R3 en la red 172.16.0.0/24](/articles/nat-hping/img/img1.png)
+
+### Identidad de cada router
+
+Se configuró la identidad para cada router y poder manejarlos de una manera más fácil.
+
+**Router 1**  
+![Terminal de MikroTik con el comando que asigna la identidad R1 al router](/articles/nat-hping/img/img2.png)
+
+**Router 2**  
+![Terminal de MikroTik con el comando que asigna la identidad R2 al router](/articles/nat-hping/img/img3.png)
+
+**Router 3**  
+![Terminal de MikroTik con el comando que asigna la identidad R3 al router](/articles/nat-hping/img/img4.png)
+
+### Configuración de red NAT [#configuracion-de-red-nat]
+
+Utilizando la configuración de red NAT para conectarnos con Winbox de la aplicación local donde se está administrando la conexión con el router R1.  
+![WinBox conectado al router 192.168.88.137, con la lista de direcciones de la interfaz ether1](/articles/nat-hping/img/img5.png)
+
+Configuración de la Red LAN de la red para proporcionar NAT a la conexión de la red y poder acceder a las diferentes configuraciones de proveer internet a los dos routers y máquina de windows 10 para proveer su configuración.
+
+![Lista de interfaces en WinBox con ether2-LAN resaltada](/articles/nat-hping/img/img6.png)
+
+Configuramos la dhcp para proveer una IP a la red LAN que se creó para los dos routers.
+
+Se crea una dirección IP para la interfaz de red ether2-LAN para proveer de una dirección de red válida.
+
+![Lista de direcciones en WinBox: 172.16.0.1/24 en ether2-LAN y 192.168.88.137/24 en ether1-WAN](/articles/nat-hping/img/img7.png)
+
+Para configurar el NAT y tener acceso a internet a traves de los dos routers conectados a la interfaz LAN del R1, creamo la siguiente teconfiguracion de NAT con **masquerade.**  
+![Regla NAT del firewall con la acción masquerade en la cadena srcnat](/articles/nat-hping/img/img8.png)
+
+Regla de firewall para internet con sus diferentes DNS de salida a internet.  
+![Configuración DNS en WinBox con los servidores 1.1.1.1, 8.8.8.8 y 9.9.9.9](/articles/nat-hping/img/img9.png)
+
+### Configuración de DHCP en el router [#configuracion-de-dhcp-en-el-router]
+
+![Servidor DHCP dhcp1 configurado en la interfaz ether2-LAN](/articles/nat-hping/img/img10.png)
+
+**Prueba de conectividad dentro del rango configurado**  
+Al configurar el DHCP al servidor y las reglas de NAT, observamos que ya no genera una dirección de red dentro del rango configurado y con las reglas de firewall pertinentes de mikrotik.  
+![Detalles de red en Windows 10 con la dirección 172.16.0.252 asignada por DHCP](/articles/nat-hping/img/img11.png)
+
+Traza ICMP desde el router principal hacia la máquina host configurada.  
+![Ping desde R1 hacia la máquina Windows 172.16.0.252 con respuestas correctas](/articles/nat-hping/img/img12.png)
+
+Y me guarda en la tabla de ARP las diferentes configuraciones de la máquina conectada.  
+![Tabla ARP de R1 con las direcciones IP y MAC de la máquina Windows, R2 y R3](/articles/nat-hping/img/img13.png)
+
+Y de acuerdo a esas configuraciones tenemos una asignación por DHCP a los routers R2 y R3, con su respectiva IP.  
+![Dirección 172.16.0.253/24 asignada por DHCP a la interfaz ether1 de R2](/articles/nat-hping/img/img14.png)
+
+![Dirección 172.16.0.254/24 asignada por DHCP a la interfaz ether1 de R3](/articles/nat-hping/img/img15.png)
+
+### Investigando tráfico en tiempo real con TORCH [#investigando-trafico-en-tiempo-real-con-torch]
+
+Se va a realizar el análisis de tráfico dentro de la red LAN para el tráfico entre los diferentes routers conectados a la LAN.  
+![Ventana de Torch en WinBox con la interfaz ether2-LAN seleccionada](/articles/nat-hping/img/img16.png)
+
+**Tráfico desde R2 y R3**  
+Se realiza un tráfico hacia internet desde el R3, y analizamos el tráfico que se genera con TORCH.
+
+```bash
+[admin@R2] > ping 1.1.1.1
+[admin@R3] > ping 8.8.8.8
+```
+
+![Ping desde R3 hacia 8.8.8.8 con respuestas correctas](/articles/nat-hping/img/img17.png)
+
+Resultado se logra ver el tráfico que se genera con estos paquetes enviados desde R2 y R3 hacia internet.  
+![Torch en ejecución con el tráfico ICMP de 172.16.0.253 y 172.16.0.254 hacia internet](/articles/nat-hping/img/img18.png)
+
+Y se puede observar el diferente tráfico que se genera y mirando los anchos de banda que se van generando por cada petición.
+
+![Detalle de Torch con los protocolos, orígenes, destinos y tasas de transferencia del tráfico](/articles/nat-hping/img/img19.png)
+
+### Tráfico capturado con Wireshark [#trafico-capturado-con-wireshark]
+
+Para este método se realiza la captura en la interfaz de red de LAN con el siguiente comando para capturar una traza ICMP que se envía desde R3.
+
+```bash
+[admin@R3] > ping 8.8.8.8
+```
+
+![Ping desde R3 hacia 8.8.8.8: nueve paquetes enviados y recibidos](/articles/nat-hping/img/img20.png)
+
+En la topología se colocó a escuchar en el punto de unión entre el switch y el R1, donde está nuestro punto de control con mikrotik como puerta de enlace hacia la WAN.
+
+![Topología de red con el punto de captura de Wireshark entre el router R1 y el switch S1](/articles/nat-hping/img/img21.png)
+
+Paquete capturado con wireshark  
+![Captura en Wireshark con las peticiones y respuestas ICMP entre 172.16.0.253 y 8.8.8.8](/articles/nat-hping/img/img22.png)
+
+## Ataque a la red utilizando hping3
+
+La función de **hping3** viene preinstalada en las herramientas de Kali Linux, con lo cual vamos hacer uso de ella para esta actividad.  
+![Página del manual de hping3 en Kali Linux](/articles/nat-hping/img/img23.png)
+
+### Simulación de tráfico y pruebas de conectividad [#simulacion-de-trafico-y-pruebas-de-conectividad]
+
+Con el siguiente comando podemos ver nuestra conectividad y poder conocer las maquinas que estan conectadas en nuestra red
+
+```bash
+sudo arp-scan -I eth0 --localnet
+```
+
+Se puede observar con el escaneo las IP de los routers R1, R2, R3, ya tenemos las IPs y ahora procedemos a realizar algunas pruebas de conectividad.  
+![Resultado de arp-scan con las direcciones 172.16.0.1, 172.16.0.253 y 172.16.0.254](/articles/nat-hping/img/img24.png)
+
+* **Utilizando ping hacia los routers e internet**
+
+Enviamos una traza ICMP a los diferentes router e internet para poder observar si tenemos conectividad.
+
+![Ping desde Kali Linux hacia 172.16.0.1 sin pérdida de paquetes](/articles/nat-hping/img/img25.png)
+
+![Ping desde Kali Linux hacia 172.16.0.253 sin pérdida de paquetes](/articles/nat-hping/img/img26.png)
+
+![Ping desde Kali Linux hacia 172.16.0.254 sin pérdida de paquetes](/articles/nat-hping/img/img27.png)
+
+![Ping desde Kali Linux hacia google.com sin pérdida de paquetes](/articles/nat-hping/img/img28.png)
+
+* **Utilizando traceroute  hacia los routers e internet**
+
+Los paquetes enviados hacia internet realizan la búsqueda del camino hasta llegar al dominio de google, con lo que se puede observar que hay conectividad.
+
+![Traceroute hacia google.com: los dos primeros saltos responden y los siguientes no](/articles/nat-hping/img/img29.png)
+
+El traceroute realizada a los routers se puede observar que es directo ya que está conectado directamente a la red LAN donde se encuentra conectados y la ruta es más directa y rápida de encontrar.
+
+![Traceroute hacia 172.16.0.1, 172.16.0.253 y 172.16.0.254, cada uno a un solo salto](/articles/nat-hping/img/img30.png)
+
+* **Utilizando hping3 para escaner algunos dominios**
+
+Este comando realizará un traceroute hacia `www.google.com` utilizando paquetes ICMP en lugar de los paquetes UDP que utiliza por defecto el comando traceroute. El comando mostrará la lista de routers por los que pasan los paquetes en su camino hacia `www.google.com`, y dado que se usa -V, se dará información detallada sobre cada salto.
+
+```bash
+sudo hping3 --traceroute -V -1 www.google.com
+```
+
+![Traceroute con hping3 en modo ICMP hacia www.google.com con los dos primeros saltos](/articles/nat-hping/img/img31.png)
+
+En el siguiente comando se realiza un escaneo SYN de puertos en el rango 0 al 50 sobre la dirección R1=172.16.0.1. Está diseñado para verificar qué puertos están abiertos en el host de destino. Al usar el flag SYN (-S), hping3 simula el primer paso del proceso de conexión TCP (el handshake), pero no completa la conexión. Si un puerto está abierto, el host responderá con un paquete SYN-ACK; si está cerrado, el host responderá con un paquete RST.
+
+```bash
+sudo hping3 -S --scan 0-50 172.16.0.1 -c 1
+```
+
+![Escaneo SYN con hping3 a 172.16.0.1: puertos 21, 22 y 23 abiertos](/articles/nat-hping/img/img32.png)
+
+### Ataques simulados con hping3
+
+Vamos a realizar un ataque de inundación de peticiones hacia los routers para ver su funcionamiento y cómo se comportan.
+
+#### Realizando ataque con hping3 al R2
+
+**IP Spoof**
+Al lanzar el comando realizando un IP Spoof a la dirección de R2, con un trafico con DNS 1.1.1.1 enviando diferentes paquetes, y el trafico se ve reflejado en la interfaz de wireshark como el tráfico se envía con varios paquetes de ASK.
+
+```bash
+sudo hping3 172.16.0.253 -t 128 -a 1.1.1.1
+```
+
+Captura de tráfico con wireshark
+
+![Captura en Wireshark con paquetes TCP desde 1.1.1.1 hacia 172.16.0.253 y sus respuestas RST, ACK](/articles/nat-hping/img/img33.png)
+
+#### Realizando ataque con hping3 al R3
+
+**IP Spoof**  
+Realizamos el mismo procedimiento hacia R3 y observamos el tráfico.
+
+```bash
+sudo hping3 172.16.0.254 -t 128 -a 1.1.1.1
+```
+
+![Envío de paquetes con hping3 hacia 172.16.0.254 con la dirección de origen 8.8.8.8 falsificada](/articles/nat-hping/img/img34.png)
+
+![Captura en Wireshark con paquetes TCP desde 8.8.8.8 hacia 172.16.0.254 y sus respuestas RST, ACK](/articles/nat-hping/img/img35.png)
+
+Cuando se realiza el ataque enviando más con hping3 con 10000 paques se observa que la carga del sistema del router R1 comienza a elevar el consumo de recursos.
+
+```bash
+sudo hping3 -I eth0 -c 10000 -S --faster 172.16.0.1
+```
+
+![Recursos de R1 en WinBox con la CPU al 5 %, junto a la terminal de Kali con la salida de hping3](/articles/nat-hping/img/img36.png)
+
+En la captura de wireshark se observa las peticiones que se hacen al router.
+
+![Captura en Wireshark con respuestas RST, ACK consecutivas de 172.16.0.1 hacia 172.16.0.252](/articles/nat-hping/img/img37.png)
+
+Y cada vez que se realicen más peticiones el sistema de mikrotik, se observa un consumo de los procesos de la CPU del sistema, la capturas de consumo se realizan dentro de winbox para el router R1 de mikrotik.
+
+![Recursos de R1 en WinBox con la carga de la CPU al 14 %](/articles/nat-hping/img/img38.png)
+
+### Mitigación [#mitigacion]
+
+**Reglas de firewall**  
+En las siguientes reglas de firewall están diseñadas para proteger contra ataques de SYN flood, un tipo de ataque de Denegación de Servicio (DoS) en el que el atacante envía un gran número de solicitudes TCP SYN (inicialización de conexión) con el fin de agotar los recursos del servidor.
+
+Este comando comando redirige las nuevas conexiones TCP SYN a la cadena SYN-Protect.
+
+```bash
+/ip firewall filter add chain=input protocol=tcp\ tcp-flags=syn connection-state=new\ action=jump jump-target=SYN-Protect\ comment="Flood protect" disabled=no
+```
+
+Este comando permite un número limitado de conexiones nuevas por segundo (400), para mitigar ataques SYN flood.
+
+```bash
+/ip firewall filter add chain=SYN-Protect protocol=tcp\ tcp-flags=syn limit=400,5\ connection-state=new action=accept\ comment="" disabled=no
+```
+
+Este comando descarta cualquier conexión SYN nueva que exceda el límite, bloqueando posibles ataques que intenten sobrecargar el sistema.
+
+```bash
+/ip firewall filter add chain=SYN-Protect protocol=tcp\ tcp-flags=syn connection-state=new \ action=drop comment="Si se supera el límite de la segunda regla, será bloqueado." disabled=no
+```
+
+Se ejecutan en los tres router para mitigar este ataque.  
+![Terminal de R1 con las tres reglas de firewall contra SYN flood](/articles/nat-hping/img/img39.png)
+
+**Reglas de firewall configuradas**  
+Estas reglas ya configuradas ayudan a mitigar el tráfico dentro de la red, disminuyendo los ataques que se realicen.
+
+![Reglas de filtrado en WinBox: jump en la cadena input, y accept y drop en la cadena SYN-Protect](/articles/nat-hping/img/img40.png)
+
+## Recomendaciones
+
+Filtrado de paquetes en los routers: Utiliza Access Control Lists (ACLs) en los routers para bloquear tráfico no autorizado, específicamente los paquetes que no son necesarios para las funciones de la red. Esto puede evitar escaneos de puertos y ataques de rastreo.
+
+Habilita un firewall de inspección profunda (Deep Packet Inspection, DPI) en el router para monitorear el contenido de los paquetes y detectar comportamientos anómalos o sospechosos, como intentos de escaneo de puertos.
+
+Prevenir ataques de escaneo de puertos como TCP SYN Cookies, donde se configure en el router o firewall la opción de habilitar la función de SYN cookies para prevenir ataques de tipo SYN flood, en los que un atacante intenta llenar la tabla de conexiones a través del envío masivo de solicitudes SYN.
+
+Implementar VLANs (Virtual LANs) para segmentar el tráfico dentro de la red. Esto aislará diferentes tipos de dispositivos y reducirá la superficie de ataque. Los ataques como el escaneo de puertos serán limitados a la VLAN en la que se encuentre el atacante.
