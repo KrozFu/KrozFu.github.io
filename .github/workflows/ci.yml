@@ -1,23 +1,80 @@
-name: ci 
+name: ci
+
 on:
+  pull_request:
   push:
-    branches:
-      - master 
-      - main
+    branches: [main]
+
 permissions:
-  contents: write
+  contents: read
+
+# A newer commit replaces the checks of a pull request, but never interrupts a deploy.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
+      - uses: actions/checkout@v7
         with:
-          python-version: 3.x
-      - uses: actions/cache@v3
+          persist-credentials: false
+      - uses: actions/setup-node@v7
         with:
-          key: ${{ github.ref }}
-          path: .cache
-      - run: pip install mkdocs-material
-      - run: pip install pillow cairosvg
-      - run: mkdocs gh-deploy --force
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run verify
+      - name: Pack the site
+        if: github.event_name == 'push'
+        run: tar -czf "$RUNNER_TEMP/site.tar.gz" -C out .
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push'
+        with:
+          name: site
+          path: ${{ runner.temp }}/site.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  # GitHub Pages serves the root of the gh-pages branch.
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: pages
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: artifact
+      - name: Publish to gh-pages
+        working-directory: pages
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          tar -xzf ../artifact/site.tar.gz
+          test -s index.html
+          touch .nojekyll # Without it, GitHub Pages drops every folder that starts with "_", such as _next.
+          git add --all
+          if git diff --cached --quiet; then
+            echo "The site has not changed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "deploy: $SOURCE_SHA"
+          git push origin HEAD:gh-pages

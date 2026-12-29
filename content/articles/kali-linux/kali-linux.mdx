@@ -1,0 +1,91 @@
+---
+title: "Cómo instalar Kali Linux en entorno virtual para hacking"
+description: "Descarga la imagen preconfigurada de Kali Linux, descomprímela con 7z y cárgala en VMware hasta iniciar sesión en la máquina virtual."
+kind: article
+date: 2024-08-24
+platform: "VMware Workstation"
+difficulty: easy
+tools:
+  - "`VMware Workstation` — Virtualization platform"
+  - "`7-Zip` — Archive extraction"
+  - "`Kali Linux 2024.2` — Penetration testing OS"
+facts:
+  - label: "Tema"
+    value: "Kali Linux VM Setup"
+---
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/k6ykvhqvW54" title="Video de la instalación de Kali Linux en VMware" loading="lazy" allowFullScreen />
+
+## Kali Linux
+
+Kali Linux es una distribución de Linux basada en Debian, diseñada para la seguridad informática tanto ofensiva como defensiva y la auditoria de redes. Es mantenida y financiada por [Offensive Security](https://www.offsec.com/). Kali Linux incluye una gran cantidad de herramientas preinstaladas que se utilizan para diversas tareas de seguridad de la información, tales como:
+
+- **Pruebas de penetración** (pentesting)
+- **Análisis de vulnerabilidades**
+- **Forense digital**
+- **Ingeniería inversa**
+- **Pruebas de seguridad inalámbrica**
+- **Explotación de redes y sistemas**
+
+## Plataformas para instalar Kali Linux
+
+Existen diversas plataformas para instalar Kali Linux. Se dispone de una imagen base en formato ISO para instalaciones en máquinas físicas o en máquinas virtuales desde cero. Además, se recomienda descargar una máquina virtual preconfigurada de Kali Linux para ejecutarla en un sistema de virtualización. También se ofrecen versiones para arquitecturas ARM, adecuadas para ciertos dispositivos. Kali Linux se puede instalar en dispositivos móviles, en sistemas en la nube, en contenedores, y ejecutarse desde una memoria USB portátil, lo cual es útil para ciertos trabajos. Además, es posible ejecutarlo en el Subsistema de Windows para Linux (WSL), permitiendo utilizar una terminal de Kali Linux en sistemas Windows.
+
+![Página de descargas de Kali Linux con las plataformas disponibles: imágenes de instalación, máquinas virtuales, ARM, móvil, nube, contenedores, Live Boot y WSL](/articles/kali-linux/img/img1.png)
+
+Algunas de las herramientas populares incluidas en Kali Linux son Nmap, Wireshark, Metasploit, Aircrack-ng, John the Ripper, Burp Suite, y muchas otras.
+Kali Linux es altamente valorado en la comunidad de seguridad informática debido a su accesibilidad y la amplia gama de herramientas que ofrece. Sin embargo, debe ser utilizado con responsabilidad y de manera ética, ya que su uso indebido puede ser ilegal y perjudicial.
+
+## Descarga de Kali Linux
+
+Accedemos a la parte de descargas, para obtener la opción de descargas.
+
+![Página principal de Kali Linux con el botón Download resaltado](/articles/kali-linux/img/img2.png)
+
+Al acceder a la sección de descargas, seleccionamos la opción de máquinas virtuales para explorar las diferentes alternativas disponibles para los sistemas de virtualización.
+
+![Selección de la opción Virtual Machines en la página de descargas de Kali Linux](/articles/kali-linux/img/img3.png)
+
+Elegimos la opción donde vayamos a configurar nuestra maquina virtual, en este caso vamos a utilizar VMware.
+
+![Imágenes de Kali Linux para VMware, VirtualBox, Hyper-V y QEMU, con VMware resaltado](/articles/kali-linux/img/img4.png)
+
+Elegimos la ruta donde vamos a descargar nuestra archivo comprimido de la maquina virtual.
+
+![Ventana para guardar el archivo kali-linux-2024.2-vmware-amd64.7z en la carpeta Downloads](/articles/kali-linux/img/img5.png)
+
+## Descomprimir el archivo
+
+Luego de haber elegido la ruta de descarga procedemos a descomprimir el archivo 7zip, y proceder a acceder a los archivos que van hacer cargados a VMware.
+
+![Terminal con el archivo comprimido kali-linux-2024.2-vmware-amd64.7z listado con ls](/articles/kali-linux/img/img6.png)
+
+Con el siguiente comando descomprimimos un archivo en Linux con extensión 7z.
+
+```bash
+7z x kali-linux-2024.2-vmware-amd64.7z
+```
+
+Comienza a descomprimir el archivo y esperamos a que finalice el proceso.
+
+![Descompresión del archivo de Kali Linux con 7z en curso, al 19 %](/articles/kali-linux/img/img7.png)
+
+Proceso al finalizar descomprimir el archivo.
+
+![Descompresión con 7z terminada con el mensaje «Everything is Ok»](/articles/kali-linux/img/img8.png)
+
+## Carga la maquina virtual a VMware
+
+Para cargar la imagen de Kali Linux a VMware seleccionamos en abrir un archivo, seleccionamos la ubicación y elegimos en abrir la imagen.
+
+![VMware Workstation abriendo el archivo .vmx de la máquina virtual de Kali Linux](/articles/kali-linux/img/img9.png)
+
+Al finalizar el proceso de carga, es recomendable configurar los requisitos de la máquina virtual para asegurar un mejor rendimiento durante el trabajo, teniendo en cuenta también las especificaciones de la máquina host.
+
+![Máquina virtual de Kali Linux cargada en VMware, con 2 GB de memoria, 4 procesadores y disco de 80.1 GB](/articles/kali-linux/img/img10.png)
+
+## Encender la maquina Kali Linux
+
+Al terminar de configurar y encender la maquina ingresamos y el usuario y contraseñara por defecto son `kali`.
+
+![Pantalla de inicio de sesión de Kali Linux en la máquina virtual](/articles/kali-linux/img/img11.png)

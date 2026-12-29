@@ -1,0 +1,19 @@
+/* Generado por scripts/sync-brand.mjs desde branding-krozfu/tokens/tokens.json. No editar. */
+:root {
+  --kzf-lime: #aeea00;
+  --kzf-ink: #0a0a0a;
+  --kzf-surface: #1a1a1a;
+  --kzf-line: #2a2e33;
+  --kzf-muted: #9aa3af;
+  --kzf-text-soft: #d4d8dd;
+  --kzf-white: #ffffff;
+  --kzf-danger: #ff3b30;
+
+  /* Transparencias del lima, no son colores nuevos */
+  --kzf-lime-12: color-mix(in srgb, var(--kzf-lime) 12%, transparent);
+  --kzf-lime-25: color-mix(in srgb, var(--kzf-lime) 25%, transparent);
+
+  --kzf-tagline-tracking: 0.28em;
+}
+
+/* SECURE • AUTOMATE • DELIVER */
