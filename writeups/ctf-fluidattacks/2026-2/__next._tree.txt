@@ -1,0 +1,10 @@
+:HL["/_next/static/chunks/2d9l48r12dohh.css","style"]
+:HL["/_next/static/media/SpaceGrotesk-s.p.427v8afe3oeog.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/brand/logo/krozfu-isotype-color.svg","image"]
+:HL["/brand/logo/krozfu-wordmark-white.svg","image"]
+5:[["children",{"s":"__PAGE__","h":160}]]
+4:[["children",{"s":"2026-2","h":96,"c":"$Q5"}]]
+3:[["children",{"s":"ctf-fluidattacks","h":96,"c":"$Q4"}]]
+2:[["children",{"s":"writeups","h":64,"c":"$Q3"}]]
+1:[["children",{"s":"(es)","h":48,"c":"$Q2"}]]
+0:{"b":"XiZU2NIzM2eIHh31jkNXS","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
