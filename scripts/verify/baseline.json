@@ -1,0 +1,1411 @@
+{
+  "origin": "https://krozfu.github.io",
+  "pages": [
+    {
+      "path": "/articles/ai/harness/harness-agent/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "harness-de-agentes-de-codigo-que-son-y-como-instalarlos"
+        },
+        {
+          "level": 2,
+          "id": "1-que-es-un-harness"
+        },
+        {
+          "level": 3,
+          "id": "el-bucle-del-agente"
+        },
+        {
+          "level": 3,
+          "id": "componentes-de-un-harness"
+        },
+        {
+          "level": 2,
+          "id": "2-comparativa-rapida"
+        },
+        {
+          "level": 2,
+          "id": "3-claude-code-anthropic"
+        },
+        {
+          "level": 3,
+          "id": "instalacion-recomendada-instalador-nativo"
+        },
+        {
+          "level": 3,
+          "id": "alternativas"
+        },
+        {
+          "level": 3,
+          "id": "primer-uso"
+        },
+        {
+          "level": 3,
+          "id": "notas"
+        },
+        {
+          "level": 2,
+          "id": "4-codex-cli-openai"
+        },
+        {
+          "level": 3,
+          "id": "instalador-independiente"
+        },
+        {
+          "level": 3,
+          "id": "gestores-de-paquetes"
+        },
+        {
+          "level": 3,
+          "id": "primer-uso_1"
+        },
+        {
+          "level": 3,
+          "id": "notas_1"
+        },
+        {
+          "level": 2,
+          "id": "5-antigravity-cli-google"
+        },
+        {
+          "level": 3,
+          "id": "instalacion"
+        },
+        {
+          "level": 3,
+          "id": "primer-uso_2"
+        },
+        {
+          "level": 3,
+          "id": "notas_2"
+        },
+        {
+          "level": 2,
+          "id": "6-opencode-open-source"
+        },
+        {
+          "level": 3,
+          "id": "instalacion-version-estable"
+        },
+        {
+          "level": 3,
+          "id": "version-2-beta"
+        },
+        {
+          "level": 3,
+          "id": "primer-uso_3"
+        },
+        {
+          "level": 3,
+          "id": "notas_3"
+        },
+        {
+          "level": 2,
+          "id": "7-consideraciones-de-seguridad"
+        },
+        {
+          "level": 2,
+          "id": "8-conclusion"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/articles/",
+      "type": "designed",
+      "headings": [
+        {
+          "level": 1,
+          "id": "projects"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/articles/kali-linux/kali-linux/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "como-instalar-kali-linux-en-entorno-virtual-para-hacking"
+        },
+        {
+          "level": 2,
+          "id": "kali-linux"
+        },
+        {
+          "level": 2,
+          "id": "plataformas-para-instalar-kali-linux"
+        },
+        {
+          "level": 2,
+          "id": "descarga-de-kali-linux"
+        },
+        {
+          "level": 2,
+          "id": "descomprimir-el-archivo"
+        },
+        {
+          "level": 2,
+          "id": "carga-la-maquina-virtual-a-vmware"
+        },
+        {
+          "level": 2,
+          "id": "encender-la-maquina-kali-linux"
+        }
+      ],
+      "images": [
+        "/articles/kali-linux/img/img1.png",
+        "/articles/kali-linux/img/img2.png",
+        "/articles/kali-linux/img/img3.png",
+        "/articles/kali-linux/img/img4.png",
+        "/articles/kali-linux/img/img5.png",
+        "/articles/kali-linux/img/img6.png",
+        "/articles/kali-linux/img/img7.png",
+        "/articles/kali-linux/img/img8.png",
+        "/articles/kali-linux/img/img9.png",
+        "/articles/kali-linux/img/img10.png",
+        "/articles/kali-linux/img/img11.png"
+      ]
+    },
+    {
+      "path": "/articles/nat-hping/nat-attack-hping/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "configuracion-nat-y-ataque-con-hping-mikrotik"
+        },
+        {
+          "level": 2,
+          "id": "configuracion-de-la-topologia-de-red"
+        },
+        {
+          "level": 3,
+          "id": "identidad-de-cada-router"
+        },
+        {
+          "level": 3,
+          "id": "configuracion-de-red-nat"
+        },
+        {
+          "level": 3,
+          "id": "configuracion-de-dhcp-en-el-router"
+        },
+        {
+          "level": 3,
+          "id": "investigando-trafico-en-tiempo-real-con-torch"
+        },
+        {
+          "level": 3,
+          "id": "trafico-capturado-con-wireshark"
+        },
+        {
+          "level": 2,
+          "id": "ataque-a-la-red-utilizando-hping3"
+        },
+        {
+          "level": 3,
+          "id": "simulacion-de-trafico-y-pruebas-de-conectividad"
+        },
+        {
+          "level": 3,
+          "id": "ataques-simulados-con-hping3"
+        },
+        {
+          "level": 4,
+          "id": "realizando-ataque-con-hping3-al-r2"
+        },
+        {
+          "level": 4,
+          "id": "realizando-ataque-con-hping3-al-r3"
+        },
+        {
+          "level": 3,
+          "id": "mitigacion"
+        },
+        {
+          "level": 2,
+          "id": "recomendaciones"
+        }
+      ],
+      "images": [
+        "/articles/nat-hping/img/img1.png",
+        "/articles/nat-hping/img/img2.png",
+        "/articles/nat-hping/img/img3.png",
+        "/articles/nat-hping/img/img4.png",
+        "/articles/nat-hping/img/img5.png",
+        "/articles/nat-hping/img/img6.png",
+        "/articles/nat-hping/img/img7.png",
+        "/articles/nat-hping/img/img8.png",
+        "/articles/nat-hping/img/img9.png",
+        "/articles/nat-hping/img/img10.png",
+        "/articles/nat-hping/img/img11.png",
+        "/articles/nat-hping/img/img12.png",
+        "/articles/nat-hping/img/img13.png",
+        "/articles/nat-hping/img/img14.png",
+        "/articles/nat-hping/img/img15.png",
+        "/articles/nat-hping/img/img16.png",
+        "/articles/nat-hping/img/img17.png",
+        "/articles/nat-hping/img/img18.png",
+        "/articles/nat-hping/img/img19.png",
+        "/articles/nat-hping/img/img20.png",
+        "/articles/nat-hping/img/img21.png",
+        "/articles/nat-hping/img/img22.png",
+        "/articles/nat-hping/img/img23.png",
+        "/articles/nat-hping/img/img24.png",
+        "/articles/nat-hping/img/img25.png",
+        "/articles/nat-hping/img/img26.png",
+        "/articles/nat-hping/img/img27.png",
+        "/articles/nat-hping/img/img28.png",
+        "/articles/nat-hping/img/img29.png",
+        "/articles/nat-hping/img/img30.png",
+        "/articles/nat-hping/img/img31.png",
+        "/articles/nat-hping/img/img32.png",
+        "/articles/nat-hping/img/img33.png",
+        "/articles/nat-hping/img/img34.png",
+        "/articles/nat-hping/img/img35.png",
+        "/articles/nat-hping/img/img36.png",
+        "/articles/nat-hping/img/img37.png",
+        "/articles/nat-hping/img/img38.png",
+        "/articles/nat-hping/img/img39.png",
+        "/articles/nat-hping/img/img40.png"
+      ]
+    },
+    {
+      "path": "/articles/pyphi/install-pyphi/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "guia-de-instalacion-de-pyphi"
+        },
+        {
+          "level": 2,
+          "id": "pasos-a-seguir-para-la-instalacion"
+        },
+        {
+          "level": 2,
+          "id": "anexos"
+        },
+        {
+          "level": 2,
+          "id": "bibliografia"
+        }
+      ],
+      "images": [
+        "/articles/pyphi/img/img01.png",
+        "/articles/pyphi/img/img02.png"
+      ]
+    },
+    {
+      "path": "/articles/servidor/servidor-ubuntu/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "implementacion-y-configuracion-de-servicios-ssh-dhcp-http-dns-y-ftp-en-un-servidor"
+        },
+        {
+          "level": 2,
+          "id": "pasos-previos"
+        },
+        {
+          "level": 3,
+          "id": "instalacion-de-ubuntu-server"
+        },
+        {
+          "level": 3,
+          "id": "instalacion-de-windows"
+        },
+        {
+          "level": 3,
+          "id": "configuracion-de-la-topologia-de-red"
+        },
+        {
+          "level": 2,
+          "id": "configuracion-de-virtualbox"
+        },
+        {
+          "level": 3,
+          "id": "1-crear-una-nueva-red-aislada"
+        },
+        {
+          "level": 3,
+          "id": "2-para-crear-una-nueva-red"
+        },
+        {
+          "level": 3,
+          "id": "3-configuracion-de-direccion-de-red"
+        },
+        {
+          "level": 2,
+          "id": "configuracion-de-dos-interfaces-de-red-para-ubuntu-server-y-windows-10"
+        },
+        {
+          "level": 3,
+          "id": "administracion-de-redes-en-ubuntu-server"
+        },
+        {
+          "level": 3,
+          "id": "administracion-de-red-windows-10"
+        },
+        {
+          "level": 2,
+          "id": "conexion-con-mobaxterm-a-servidor"
+        },
+        {
+          "level": 3,
+          "id": "conexion-con-mobaxterm"
+        },
+        {
+          "level": 2,
+          "id": "crear-un-servidor-con-ubuntu-server"
+        },
+        {
+          "level": 3,
+          "id": "0-configuracion-de-ip-estatica-para-interfaz-de-red-servidor"
+        },
+        {
+          "level": 3,
+          "id": "1-configuracion-de-ssh"
+        },
+        {
+          "level": 3,
+          "id": "2-configuracion-de-dhcp"
+        },
+        {
+          "level": 4,
+          "id": "verificamos-la-ip-en-el-sistema-cliente-de-windows-10"
+        },
+        {
+          "level": 3,
+          "id": "3-configuracion-de-ftp"
+        },
+        {
+          "level": 4,
+          "id": "comprobar-el-servicio-ftp-desde-windows"
+        },
+        {
+          "level": 3,
+          "id": "4-configuracion-de-dns"
+        },
+        {
+          "level": 4,
+          "id": "agregamos-las-zonas"
+        },
+        {
+          "level": 3,
+          "id": "5-configuracion-de-http"
+        }
+      ],
+      "images": [
+        "/articles/servidor/img/img_1.png",
+        "/articles/servidor/img/img_2.png",
+        "/articles/servidor/img/img_3.png",
+        "/articles/servidor/img/img_4.png",
+        "/articles/servidor/img/img_5.png",
+        "/articles/servidor/img/img_6.png",
+        "/articles/servidor/img/img_7.png",
+        "/articles/servidor/img/img_8.png",
+        "/articles/servidor/img/img_9.png",
+        "/articles/servidor/img/img_10.png",
+        "/articles/servidor/img/img_11.png",
+        "/articles/servidor/img/img_12.png",
+        "/articles/servidor/img/img_13.png",
+        "/articles/servidor/img/img_14.png",
+        "/articles/servidor/img/img_15.png",
+        "/articles/servidor/img/img_16.png",
+        "/articles/servidor/img/img_17.png",
+        "/articles/servidor/img/img_18.png",
+        "/articles/servidor/img/img_19.png",
+        "/articles/servidor/img/img_20.png",
+        "/articles/servidor/img/img_21.png",
+        "/articles/servidor/img/img_22.png",
+        "/articles/servidor/img/img_23.png",
+        "/articles/servidor/img/img_24.png",
+        "/articles/servidor/img/img_25.png",
+        "/articles/servidor/img/img_26.png",
+        "/articles/servidor/img/img_27.png",
+        "/articles/servidor/img/img_28.png",
+        "/articles/servidor/img/img_29.png",
+        "/articles/servidor/img/img_30.png",
+        "/articles/servidor/img/img_31.png",
+        "/articles/servidor/img/img_32.png",
+        "/articles/servidor/img/img_33.png",
+        "/articles/servidor/img/img_34.png"
+      ]
+    },
+    {
+      "path": "/articles/wireguard/wireguard/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "implementacion-de-wireguard-entre-dos-contenedores-de-docker"
+        },
+        {
+          "level": 2,
+          "id": "1-crear-una-red-interna-de-docker"
+        },
+        {
+          "level": 2,
+          "id": "2-crear-los-contenedores"
+        },
+        {
+          "level": 2,
+          "id": "3-configurar-el-servidor"
+        },
+        {
+          "level": 2,
+          "id": "4-configurar-el-cliente"
+        },
+        {
+          "level": 2,
+          "id": "5-iniciar-la-vpn-en-el-servidor-y-el-cliente"
+        },
+        {
+          "level": 2,
+          "id": "6-verificacion-de-creacion-de-la-vpn"
+        },
+        {
+          "level": 2,
+          "id": "7-verificar-la-conexion"
+        },
+        {
+          "level": 2,
+          "id": "8-desactivar-la-vpn-creada-con-wireguard"
+        }
+      ],
+      "images": [
+        "/articles/wireguard/img/img_1.png",
+        "/articles/wireguard/img/img_2.png",
+        "/articles/wireguard/img/img_3.png",
+        "/articles/wireguard/img/img_4.png",
+        "/articles/wireguard/img/img_5.png",
+        "/articles/wireguard/img/img_6.png",
+        "/articles/wireguard/img/img_7.png",
+        "/articles/wireguard/img/img_8.png",
+        "/articles/wireguard/img/img_9.png",
+        "/articles/wireguard/img/img_10.png",
+        "/articles/wireguard/img/img_11.png",
+        "/articles/wireguard/img/img_12.png"
+      ]
+    },
+    {
+      "path": "/courses/operating-systems/guides/storage-backups-guide/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "guia-de-implementacion-almacenamiento-y-respaldos"
+        },
+        {
+          "level": 2,
+          "id": "0-ya-lo-tiene"
+        },
+        {
+          "level": 3,
+          "id": "requisitos"
+        },
+        {
+          "level": 2,
+          "id": "1-agregar-dos-discos-a-la-vm"
+        },
+        {
+          "level": 2,
+          "id": "2-el-volumen-de-datos-con-lvm"
+        },
+        {
+          "level": 2,
+          "id": "3-montarlo-con-opciones-restrictivas"
+        },
+        {
+          "level": 3,
+          "id": "agregar-el-segundo-disco-y-extender-en-caliente"
+        },
+        {
+          "level": 2,
+          "id": "4-el-script-de-respaldo"
+        },
+        {
+          "level": 3,
+          "id": "comprobar-que-las-instantaneas-comparten-los-archivos"
+        },
+        {
+          "level": 2,
+          "id": "5-programarlo-con-un-timer"
+        },
+        {
+          "level": 2,
+          "id": "6-restaurar-un-archivo-borrado"
+        },
+        {
+          "level": 3,
+          "id": "cuando-ultimo-ya-no-tiene-el-archivo"
+        },
+        {
+          "level": 2,
+          "id": "7-si-el-respaldo-falla"
+        },
+        {
+          "level": 2,
+          "id": "8-al-repositorio"
+        },
+        {
+          "level": 2,
+          "id": "9-antes-de-la-entrega"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/courses/operating-systems/session-01/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "comandos-basicos-de-linux"
+        },
+        {
+          "level": 2,
+          "id": "1-conectarse-al-servidor"
+        },
+        {
+          "level": 2,
+          "id": "2-conocer-el-sistema"
+        },
+        {
+          "level": 2,
+          "id": "3-instalar-paquetes-y-rastrear-syscalls"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/courses/operating-systems/session-02/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "comandos-basicos-de-linux"
+        },
+        {
+          "level": 2,
+          "id": "1-moverse-y-entender-el-shell"
+        },
+        {
+          "level": 2,
+          "id": "2-redirecciones-y-codigo-de-salida"
+        },
+        {
+          "level": 2,
+          "id": "3-usuarios-y-grupos"
+        },
+        {
+          "level": 2,
+          "id": "4-permisos"
+        },
+        {
+          "level": 2,
+          "id": "5-sudo-y-ssh-endurecido"
+        },
+        {
+          "level": 2,
+          "id": "6-scripts"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/courses/programming-languages/session-01/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "concurrencia-vs-paralelismo"
+        },
+        {
+          "level": 2,
+          "id": "proceso-vs-hilo"
+        },
+        {
+          "level": 3,
+          "id": "ciclo-de-vida-de-un-hilo"
+        },
+        {
+          "level": 2,
+          "id": "el-gil-global-interpreter-lock"
+        },
+        {
+          "level": 3,
+          "id": "consecuencia"
+        },
+        {
+          "level": 2,
+          "id": "laboratorio"
+        },
+        {
+          "level": 3,
+          "id": "1-hilos"
+        },
+        {
+          "level": 3,
+          "id": "2-demo-del-gil"
+        },
+        {
+          "level": 2,
+          "id": "documentacion"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/courses/programming-languages/session-02/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "serializacion-y-objetos-remotos"
+        },
+        {
+          "level": 2,
+          "id": "por-que-un-objeto-no-viaja-tal-cual"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/",
+      "type": "designed",
+      "headings": [
+        {
+          "level": 1,
+          "id": "krozfu"
+        },
+        {
+          "level": 2,
+          "id": "whoami"
+        },
+        {
+          "level": 2,
+          "id": "areas-of-focus"
+        },
+        {
+          "level": 2,
+          "id": "cybersecurity-platforms"
+        },
+        {
+          "level": 2,
+          "id": "sentrysec-community"
+        },
+        {
+          "level": 2,
+          "id": "content-creation"
+        }
+      ],
+      "images": [
+        "https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white",
+        "https://img.shields.io/github/followers/krozfu?style=for-the-badge&logo=github",
+        "https://img.shields.io/twitch/status/krozfu?style=for-the-badge&logo=twitch",
+        "https://img.shields.io/twitter/follow/krozfu?style=for-the-badge&logo=x",
+        "https://img.shields.io/youtube/channel/subscribers/UCFXfbpT70-EeNiiyp_Lz1oA?style=for-the-badge&logo=youtube",
+        "https://img.shields.io/badge/-HackTheBox-%239FEF00?style=for-the-badge&logo=hackthebox&logoColor=white",
+        "https://img.shields.io/badge/-TryHackMe-%23212C42?style=for-the-badge&logo=tryhackme&logoColor=white",
+        "https://img.shields.io/badge/-HackerOne-%23494649?style=for-the-badge&logo=hackerone&logoColor=white",
+        "/img/sentrysec.png",
+        "https://komarev.com/ghpvc/?username=KrozFu&style=for-the-badge&color=orange"
+      ]
+    },
+    {
+      "path": "/writeups/ctf-fluidattacks/2026-2/api/coupon-collector/coupon-collector/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "shopez-coupon-collector-challenge"
+        },
+        {
+          "level": 2,
+          "id": "description"
+        },
+        {
+          "level": 2,
+          "id": "endpoints"
+        },
+        {
+          "level": 2,
+          "id": "recon"
+        },
+        {
+          "level": 2,
+          "id": "exploitation"
+        },
+        {
+          "level": 2,
+          "id": "flag"
+        },
+        {
+          "level": 2,
+          "id": "vulnerability"
+        },
+        {
+          "level": 2,
+          "id": "timeline"
+        },
+        {
+          "level": 2,
+          "id": "tools-used"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/writeups/ctf-fluidattacks/2026-2/api/ni8mare-lite/ni8mare-lite/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "flowforge-ni8mare-lite-challenge"
+        },
+        {
+          "level": 2,
+          "id": "description"
+        },
+        {
+          "level": 2,
+          "id": "recon-source-review"
+        },
+        {
+          "level": 3,
+          "id": "red-herrings-confirmed-dead"
+        },
+        {
+          "level": 2,
+          "id": "exploitation"
+        },
+        {
+          "level": 2,
+          "id": "flag"
+        },
+        {
+          "level": 2,
+          "id": "mitigation"
+        },
+        {
+          "level": 2,
+          "id": "timeline"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/writeups/ctf-fluidattacks/2026-2/crypto/crumble-cookie/crumble-cookie/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "crumble-cookie-challenge"
+        },
+        {
+          "level": 2,
+          "id": "solution"
+        },
+        {
+          "level": 3,
+          "id": "1-source-analysis"
+        },
+        {
+          "level": 3,
+          "id": "2-reconnaissance-enumerate-files-and-tokens"
+        },
+        {
+          "level": 3,
+          "id": "3-exploitation-sha-256-length-extension"
+        },
+        {
+          "level": 3,
+          "id": "4-result"
+        },
+        {
+          "level": 2,
+          "id": "flag"
+        },
+        {
+          "level": 2,
+          "id": "vulnerability"
+        },
+        {
+          "level": 2,
+          "id": "mitigation"
+        },
+        {
+          "level": 2,
+          "id": "timeline"
+        },
+        {
+          "level": 2,
+          "id": "tools-used"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/writeups/ctf-fluidattacks/2026-2/crypto/nonce-upon-a-time/nonce-upon-a-time/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "nonce-upon-a-time-challenge"
+        },
+        {
+          "level": 2,
+          "id": "recon"
+        },
+        {
+          "level": 2,
+          "id": "vulnerability"
+        },
+        {
+          "level": 2,
+          "id": "exploitation"
+        },
+        {
+          "level": 2,
+          "id": "flag"
+        },
+        {
+          "level": 2,
+          "id": "vulnerability-type"
+        },
+        {
+          "level": 2,
+          "id": "remediation"
+        },
+        {
+          "level": 2,
+          "id": "timeline"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/writeups/ctf-fluidattacks/2026-2/",
+      "type": "designed",
+      "headings": [
+        {
+          "level": 1,
+          "id": "fluid-attacks-ctf-2026-2"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/writeups/ctf-fluidattacks/2026-2/mobile/deadbolt/deadbolt/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "deadbolt-challenge"
+        },
+        {
+          "level": 2,
+          "id": "recon"
+        },
+        {
+          "level": 2,
+          "id": "vulnerability"
+        },
+        {
+          "level": 2,
+          "id": "exploitation"
+        },
+        {
+          "level": 2,
+          "id": "flag"
+        },
+        {
+          "level": 2,
+          "id": "vulnerability-type"
+        },
+        {
+          "level": 2,
+          "id": "remediation"
+        },
+        {
+          "level": 2,
+          "id": "timeline"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/writeups/ctf-fluidattacks/",
+      "type": "designed",
+      "headings": [
+        {
+          "level": 1,
+          "id": "fluid-attacks-ctf"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/writeups/hackthebox/challenges/coding/primed-for-action/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "primed-for-action-challenge"
+        },
+        {
+          "level": 3,
+          "id": "solution"
+        },
+        {
+          "level": 4,
+          "id": "step-1-analyze-the-code"
+        },
+        {
+          "level": 4,
+          "id": "step-2-create-code-python"
+        },
+        {
+          "level": 4,
+          "id": "step-3-flag"
+        },
+        {
+          "level": 4,
+          "id": "step-4-conclusion"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/writeups/hackthebox/challenges/hardware/the-needle/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "the-needle-challenge"
+        },
+        {
+          "level": 3,
+          "id": "solution"
+        },
+        {
+          "level": 4,
+          "id": "step-1-security-analysis"
+        },
+        {
+          "level": 4,
+          "id": "step-2-analysis-with-binwalk"
+        },
+        {
+          "level": 4,
+          "id": "step-3-using-grep"
+        },
+        {
+          "level": 4,
+          "id": "step-4-using-find"
+        },
+        {
+          "level": 4,
+          "id": "step-5-access-to-the-htb-system"
+        },
+        {
+          "level": 4,
+          "id": "step-6-flag"
+        },
+        {
+          "level": 4,
+          "id": "step-5-conclusion"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/writeups/hackthebox/challenges/ia-ml/like-a-gloves/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "like-a-glove-challenge"
+        },
+        {
+          "level": 2,
+          "id": "solution"
+        },
+        {
+          "level": 3,
+          "id": "1-parse-the-analogies-and-set-up-the-embedding-model"
+        },
+        {
+          "level": 3,
+          "id": "2-solve-each-analogy-as-vector-arithmetic-and-concatenate"
+        },
+        {
+          "level": 3,
+          "id": "3-normalize-fullwidth-unicode-digits"
+        },
+        {
+          "level": 2,
+          "id": "flag"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/writeups/hackthebox/challenges/pwn/r0bob1rd/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "r0bob1rd-challenge"
+        },
+        {
+          "level": 3,
+          "id": "solution"
+        },
+        {
+          "level": 4,
+          "id": "step-1-check-the-binary-prote"
+        },
+        {
+          "level": 4,
+          "id": "step-2-analyze-the-code"
+        },
+        {
+          "level": 4,
+          "id": "step-3-exploit-strategy"
+        },
+        {
+          "level": 4,
+          "id": "step-4-create-the-script"
+        },
+        {
+          "level": 4,
+          "id": "step-5-flag"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/writeups/hackthebox/",
+      "type": "designed",
+      "headings": [
+        {
+          "level": 1,
+          "id": "hackthebox"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/writeups/hackthebox/machines/blue/blue/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "blue"
+        },
+        {
+          "level": 2,
+          "id": "requisitos-previos"
+        },
+        {
+          "level": 2,
+          "id": "reconocimiento"
+        },
+        {
+          "level": 2,
+          "id": "enumeracion-de-smb"
+        },
+        {
+          "level": 2,
+          "id": "explotacion-utilizando-el-framework-de-metasploit"
+        },
+        {
+          "level": 2,
+          "id": "explotacion-utilizando-script-de-python"
+        }
+      ],
+      "images": [
+        "/writeups/hackthebox/machines/blue/img/Pasted%20image%2020240526145148.png",
+        "/writeups/hackthebox/machines/blue/img/Pasted%20image%2020240526151354.png",
+        "/writeups/hackthebox/machines/blue/img/Pasted%20image%2020240526151714.png",
+        "/writeups/hackthebox/machines/blue/img/Pasted%20image%2020240526152443.png",
+        "/writeups/hackthebox/machines/blue/img/Pasted%20image%2020240526161044.png",
+        "/writeups/hackthebox/machines/blue/img/Pasted%20image%2020240526161242.png",
+        "/writeups/hackthebox/machines/blue/img/Pasted%20image%2020240626114511.png",
+        "/writeups/hackthebox/machines/blue/img/Pasted%20image%2020240626123158.png",
+        "/writeups/hackthebox/machines/blue/img/Pasted%20image%2020240626123347.png",
+        "/writeups/hackthebox/machines/blue/img/Pasted%20image%2020240626124219.png",
+        "/writeups/hackthebox/machines/blue/img/Pasted%20image%2020240626131739.png",
+        "/writeups/hackthebox/machines/blue/img/Pasted%20image%2020240626134517.png"
+      ]
+    },
+    {
+      "path": "/writeups/hackthebox/machines/cicada/cicada/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "cicada"
+        },
+        {
+          "level": 2,
+          "id": "requisitos-previos"
+        },
+        {
+          "level": 2,
+          "id": "reconocimiento"
+        },
+        {
+          "level": 2,
+          "id": "escalamiento-de-privilegios"
+        }
+      ],
+      "images": [
+        "/writeups/hackthebox/machines/cicada/img/cicada.png",
+        "/writeups/hackthebox/machines/cicada/img/img1.png",
+        "/writeups/hackthebox/machines/cicada/img/img2.png",
+        "/writeups/hackthebox/machines/cicada/img/img3.png",
+        "/writeups/hackthebox/machines/cicada/img/img4.png",
+        "/writeups/hackthebox/machines/cicada/img/img5.png",
+        "/writeups/hackthebox/machines/cicada/img/img6.png",
+        "/writeups/hackthebox/machines/cicada/img/img7.png",
+        "/writeups/hackthebox/machines/cicada/img/img8.png",
+        "/writeups/hackthebox/machines/cicada/img/img9.png",
+        "/writeups/hackthebox/machines/cicada/img/img10.png",
+        "/writeups/hackthebox/machines/cicada/img/img11.png",
+        "/writeups/hackthebox/machines/cicada/img/img12.png",
+        "/writeups/hackthebox/machines/cicada/img/img13.png",
+        "/writeups/hackthebox/machines/cicada/img/img14.png",
+        "/writeups/hackthebox/machines/cicada/img/img15.png",
+        "/writeups/hackthebox/machines/cicada/img/img16.png",
+        "/writeups/hackthebox/machines/cicada/img/img17.png",
+        "/writeups/hackthebox/machines/cicada/img/img18.png",
+        "/writeups/hackthebox/machines/cicada/img/img19.png",
+        "/writeups/hackthebox/machines/cicada/img/img20.png",
+        "/writeups/hackthebox/machines/cicada/img/img21.png",
+        "/writeups/hackthebox/machines/cicada/img/img22.png",
+        "/writeups/hackthebox/machines/cicada/img/img23.png",
+        "/writeups/hackthebox/machines/cicada/img/img24.png"
+      ]
+    },
+    {
+      "path": "/writeups/hackthebox/machines/lame/lame/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "lame"
+        },
+        {
+          "level": 2,
+          "id": "requisitos-previos"
+        },
+        {
+          "level": 2,
+          "id": "reconocimiento"
+        },
+        {
+          "level": 2,
+          "id": "enumeracion-por-ftp"
+        },
+        {
+          "level": 2,
+          "id": "enumeracion-por-smb"
+        },
+        {
+          "level": 2,
+          "id": "finalizacion"
+        }
+      ],
+      "images": [
+        "/writeups/hackthebox/machines/lame/img/Pasted%20image%2020240715155613.png",
+        "/writeups/hackthebox/machines/lame/img/Pasted%20image%2020240715161017.png",
+        "/writeups/hackthebox/machines/lame/img/Pasted%20image%2020240715163110.png",
+        "/writeups/hackthebox/machines/lame/img/Pasted%20image%2020240715164002.png",
+        "/writeups/hackthebox/machines/lame/img/Pasted%20image%2020240715164222.png",
+        "/writeups/hackthebox/machines/lame/img/Pasted%20image%2020240715164837.png",
+        "/writeups/hackthebox/machines/lame/img/Pasted%20image%2020240715165401.png",
+        "/writeups/hackthebox/machines/lame/img/Pasted%20image%2020240715170204.png",
+        "/writeups/hackthebox/machines/lame/img/Pasted%20image%2020240715171530.png",
+        "/writeups/hackthebox/machines/lame/img/Pasted%20image%2020240715172531.png",
+        "/writeups/hackthebox/machines/lame/img/Pasted%20image%2020240715172731.png",
+        "/writeups/hackthebox/machines/lame/img/Pasted%20image%2020240715173006.png"
+      ]
+    },
+    {
+      "path": "/writeups/hackthebox/machines/makesense/makesense/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "makesense"
+        },
+        {
+          "level": 2,
+          "id": "description"
+        },
+        {
+          "level": 2,
+          "id": "recon-enumeration"
+        },
+        {
+          "level": 3,
+          "id": "key-observation-hardcoded-encryption-key"
+        },
+        {
+          "level": 3,
+          "id": "wordpress-ajax-endpoints-webagency-theme"
+        },
+        {
+          "level": 2,
+          "id": "exploitation"
+        },
+        {
+          "level": 3,
+          "id": "foothold-stored-xss-via-encrypted-voice-results"
+        },
+        {
+          "level": 4,
+          "id": "step-1-cookie-exfil-proving-xss-works"
+        },
+        {
+          "level": 4,
+          "id": "step-2-escalate-xss-to-admin-user-creation"
+        },
+        {
+          "level": 4,
+          "id": "step-3-login-to-wordpress-admin"
+        },
+        {
+          "level": 4,
+          "id": "step-4-login-webshell-via-theme-file-editor-fixed-with-requestssession"
+        },
+        {
+          "level": 4,
+          "id": "step-5-credentials-in-wp-configphp-ssh-as-walter"
+        },
+        {
+          "level": 2,
+          "id": "privilege-escalation"
+        },
+        {
+          "level": 3,
+          "id": "internal-service-discovery-from-walter-ssh"
+        },
+        {
+          "level": 3,
+          "id": "the-admin-user-prey-automation"
+        },
+        {
+          "level": 3,
+          "id": "attack-path-in-progress"
+        },
+        {
+          "level": 3,
+          "id": "ocr-save-as-feature-arbitrary-file-write-candidate"
+        },
+        {
+          "level": 3,
+          "id": "root-the-save-as-feature-writes-straight-into-the-ocr-apps-own-webroot"
+        },
+        {
+          "level": 2,
+          "id": "flag"
+        },
+        {
+          "level": 2,
+          "id": "vulnerability"
+        },
+        {
+          "level": 2,
+          "id": "mitigation"
+        },
+        {
+          "level": 2,
+          "id": "timeline"
+        },
+        {
+          "level": 2,
+          "id": "tools-used"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/writeups/",
+      "type": "designed",
+      "headings": [
+        {
+          "level": 1,
+          "id": "writeups"
+        }
+      ],
+      "images": []
+    },
+    {
+      "path": "/writeups/tryhackme/pickle-rick/pickle-rick/",
+      "type": "content",
+      "headings": [
+        {
+          "level": 1,
+          "id": "pickle-rick"
+        },
+        {
+          "level": 2,
+          "id": "introduccion"
+        },
+        {
+          "level": 2,
+          "id": "requisitos-previos"
+        },
+        {
+          "level": 2,
+          "id": "reconocimiento-de-informacion-y-enumeracion"
+        },
+        {
+          "level": 2,
+          "id": "explotacion"
+        },
+        {
+          "level": 2,
+          "id": "eliminacion-de-evidencia"
+        },
+        {
+          "level": 2,
+          "id": "finalizacion-del-reto"
+        },
+        {
+          "level": 2,
+          "id": "reflexion"
+        }
+      ],
+      "images": [
+        "/writeups/tryhackme/pickle-rick/img/img1.png",
+        "/writeups/tryhackme/pickle-rick/img/img2.png",
+        "/writeups/tryhackme/pickle-rick/img/img3.png",
+        "/writeups/tryhackme/pickle-rick/img/img4.png",
+        "/writeups/tryhackme/pickle-rick/img/img5.png",
+        "/writeups/tryhackme/pickle-rick/img/img6.png",
+        "/writeups/tryhackme/pickle-rick/img/img7.png",
+        "/writeups/tryhackme/pickle-rick/img/img8.png",
+        "/writeups/tryhackme/pickle-rick/img/img9.png",
+        "/writeups/tryhackme/pickle-rick/img/img10.png",
+        "/writeups/tryhackme/pickle-rick/img/img11.png",
+        "/writeups/tryhackme/pickle-rick/img/img12.png",
+        "/writeups/tryhackme/pickle-rick/img/img13.png",
+        "/writeups/tryhackme/pickle-rick/img/img14.png",
+        "/writeups/tryhackme/pickle-rick/img/img15.png",
+        "/writeups/tryhackme/pickle-rick/img/img16.png",
+        "/writeups/tryhackme/pickle-rick/img/img17.png"
+      ]
+    }
+  ]
+}
