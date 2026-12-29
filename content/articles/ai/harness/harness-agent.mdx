@@ -2,7 +2,7 @@
 title: "Harness de agentes de código: qué son y cómo instalarlos"
 description: "Qué es el harness de un agente de código y cómo instalar Claude Code, Codex CLI, Antigravity CLI y OpenCode, con una comparativa y consejos de seguridad."
 kind: article
-date: 2026-09-19
+date: 2026-12-29
 difficulty: easy
 os: "macOS / Linux / WSL / Windows"
 tools:
@@ -21,7 +21,7 @@ Este documento explica el concepto, compara las cuatro herramientas y reúne los
 
 <Callout type="note">
 
-Los comandos de instalación fueron verificados en septiembre de 2026. Estas herramientas cambian rápido; ante cualquier duda, consulta la documentación oficial enlazada en cada sección.
+Los comandos de instalación fueron verificados en diciembre de 2026. Estas herramientas cambian rápido; ante cualquier duda, consulta la documentación oficial enlazada en cada sección.
 
 </Callout>
 
@@ -253,7 +253,9 @@ Incluye dos agentes integrados que se alternan con la tecla `Tab`:
 - **build**: agente con acceso completo para desarrollo (por defecto).
 - **plan**: agente de solo lectura para analizar código; bloquea ediciones y pide permiso antes de ejecutar comandos.
 
-### Instalación (versión estable) [#instalacion-version-estable]
+### Instalación [#instalacion-version-estable]
+
+**OpenCode 2** es hoy la línea por defecto. Estos son los métodos de instalación vigentes.
 
 **Script de instalación (macOS y Linux):**
 
@@ -265,41 +267,25 @@ curl -fsSL https://opencode.ai/v2/install | bash
 
 ```bash
 # npm (o bun / pnpm / yarn)
-npm install -g opencode-ai
-
-# Homebrew — tap oficial de OpenCode (recomendado, siempre actualizado)
-brew install anomalyco/tap/opencode
-
-# Homebrew — fórmula mantenida por Homebrew (se actualiza con menos frecuencia)
-brew install opencode
-
-# Windows
-scoop install opencode
-choco install opencode
-
-# Arch Linux
-sudo pacman -S opencode        # estable
-paru -S opencode-bin           # última versión desde AUR
-
-# Cualquier sistema operativo
-mise use -g github:anomalyco/opencode
-```
-
-Para elegir el directorio de instalación con el script:
-
-```bash
-OPENCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://opencode.ai/install | bash
-```
-
-### Versión 2 (beta) [#version-2-beta]
-
-OpenCode tiene una v2 en fase beta con instaladores separados:
-
-```bash
-curl -fsSL https://opencode.ai/v2/install | bash
-# o
 npm install -g @opencode/cli
+
+# Homebrew — tap oficial de OpenCode
+brew install anomalyco/tap/opencode-v2
+
+# Arch Linux — AUR
+paru -S opencode-beta
+
+# mise (requiere mise 2026.10.9 o superior)
+mise use -g opencode
 ```
+
+Los gestores de paquetes de Windows ya no están soportados; en Windows, usa WSL (ver las notas más abajo). También hay binarios independientes y una imagen de contenedor (`ghcr.io/anomalyco/opencode`).
+
+### Versiones y migración a OpenCode 2 [#version-2-beta]
+
+OpenCode 2 reemplazó a la v1 como instalación por defecto. Los métodos antiguos siguen funcionando, pero instalan la v1: el instalador `https://opencode.ai/install`, el paquete npm `opencode-ai` y la fórmula de Homebrew `brew install opencode`. Si vienes de la v1, reinstala con los comandos de arriba.
+
+El proyecto lo mantiene **Anomaly** (la empresa antes llamada SST, renombrada en enero de 2026); por eso el tap, el repositorio y la imagen de contenedor usan el espacio de nombres `anomalyco`.
 
 ### Primer uso [#primer-uso_3]
 
