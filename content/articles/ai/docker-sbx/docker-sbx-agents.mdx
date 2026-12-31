@@ -1,0 +1,298 @@
+---
+title: "Docker Sandboxes (sbx): aísla a tu agente de IA"
+description: Ejecuta Codex en una microVM con Docker Sandboxes (sbx) y comprueba qué archivos, red y repositorio puede tocar, con pruebas reales de laboratorio.
+kind: article
+date: 2026-12-31
+difficulty: medium
+os: Linux / macOS / Windows
+tools:
+  - "`sbx` — Docker Sandboxes"
+  - "`codex` — Codex CLI (OpenAI)"
+  - "`git` — hooks y modo clone"
+  - "KVM — virtualización"
+facts:
+  - label: "Tema"
+    value: "AI Coding Agents / Sandboxing"
+---
+
+Un agente de código lee archivos, instala paquetes y ejecuta comandos con **tus** permisos. Si algo sale mal, tiene a mano lo mismo que tú: tus claves, tus otros proyectos y tu Docker.
+
+**Docker Sandboxes** (`sbx`) ejecuta el agente dentro de una microVM. En este artículo monto un sandbox con Codex y, en lugar de confiar en la descripción, hago tres pruebas: archivos, red y repositorio. La tercera muestra un riesgo que conviene conocer, y también cómo evitarlo.
+
+<Callout type="note">
+
+Hice las pruebas el 31 de diciembre de 2026 con `sbx` 0.57.0 y `codex-cli` 0.180.0, en una máquina virtual de laboratorio. `sbx` cambia rápido: ante cualquier duda, consulta la documentación oficial enlazada al final.
+
+</Callout>
+
+## 1. ¿Qué es Docker Sandboxes?
+
+Cada sandbox es una máquina virtual ligera con su propio kernel, sistema de archivos, red y Docker. El agente puede usar `sudo` e instalar lo que quiera, pero dentro de ella.
+
+<Mermaid
+  title="El agente y un Docker propio corren dentro de la microVM. El agente lee y escribe tu proyecto y sale por un proxy de red a los dominios permitidos; el resto del disco y el Docker del equipo quedan bloqueados"
+  chart={`flowchart TD
+    subgraph VM["microVM"]
+        DV["Docker propio"] <--> A["Agente"]
+    end
+    A <-->|lee y escribe| P["Tu proyecto"]
+    A -->|dominios permitidos| PX["Proxy de red"]
+    A -.-|bloqueado| R["Resto del disco"]
+    A -.-|bloqueado| D["Docker del equipo"]`}
+/>
+
+En mi lab, el kernel ya delata que no es un contenedor normal, porque un contenedor compartiría el del equipo:
+
+```bash
+$ uname -r
+6.12.123+deb13-amd64
+
+$ sbx exec lab uname -r
+7.0.14-sailor.15-x86_64-4k
+```
+
+## 2. Instalación
+
+No necesitas Docker Desktop ni Docker Engine, pero sí una cuenta de Docker.
+
+| Sistema | Requisitos para sandboxes locales |
+|---|---|
+| **macOS** | Sonoma 14 o posterior, Apple silicon |
+| **Windows** | Windows 11 de 64 bits (Intel o AMD) con Windows Hypervisor Platform |
+| **Linux** | Ubuntu 24.04 o posterior, con KVM y tu usuario en el grupo `kvm` |
+
+**Ubuntu:**
+
+```bash
+curl -fsSL https://get.docker.com | sudo REPO_ONLY=1 sh
+sudo apt install docker-sbx
+sudo usermod -aG kvm $USER   # cierra la sesión y vuelve a entrar
+```
+
+**macOS:**
+
+```bash
+brew trust docker/tap
+brew install docker/tap/sbx
+```
+
+**Windows (PowerShell):**
+
+```powershell
+winget install -h Docker.sbx
+```
+
+<Callout type="warning" title="Mi lab usa Debian 13, que no está soportado">
+
+Docker solo soporta Ubuntu 24.04 o posterior en Linux. En Debian 13 usé el `.tar.gz` de los [releases oficiales](https://github.com/docker/sbx-releases/releases) y me funcionó, pero para algo serio usa un sistema soportado. Mi máquina es virtual, así que también necesité virtualización anidada.
+
+</Callout>
+
+### Primeros pasos
+
+```bash
+sbx login                  # inicia sesión con tu cuenta de Docker
+sbx policy init balanced   # política de red inicial
+sbx diagnose               # revisa la instalación
+```
+
+La política `balanced` permite los servicios habituales de desarrollo y bloquea el resto hasta que lo apruebes.
+
+## 3. Crear un sandbox con Codex
+
+Preparé un proyecto de prueba y, **fuera de él**, un archivo señuelo con una clave falsa:
+
+```bash
+mkdir ~/demo ~/private
+echo "TOKEN=fake-lab-value" > ~/private/keys.txt
+
+cd ~/demo
+git init -b main
+echo 'print("hola")' > app.py
+git add app.py && git commit -m "chore: initial demo"
+```
+
+Después creé el sandbox desde la carpeta del proyecto:
+
+```bash
+$ sbx create --name lab codex .
+...
+  Agent:      codex
+  Workspace:  /home/server01/demo (rw)
+  CPU:        2
+  Memory:     2.4 GiB
+...
+  ✓ Created sandbox lab
+```
+
+El detalle importante es `(rw)`: el proyecto se comparte en lectura y **escritura**.
+
+<Callout type="info" title="Cómo hice las pruebas">
+
+Lancé los comandos yo mismo con `sbx exec`, que los ejecuta dentro del sandbox. No se los pedí a Codex, así que no hizo falta iniciar sesión en OpenAI. Para trabajar con el agente, guarda antes la credencial con `sbx secret set openai --oauth` y ábrelo con `sbx run --name lab`.
+
+</Callout>
+
+## 4. Prueba 1: ¿puede leer mis archivos?
+
+En mi equipo, el señuelo existe. Desde el sandbox, no:
+
+```bash
+$ cat ~/private/keys.txt
+TOKEN=fake-lab-value
+
+$ sbx exec lab cat ~/private/keys.txt
+cat: /home/server01/private/keys.txt: No such file or directory
+```
+
+De mi carpeta personal solo ve el proyecto compartido:
+
+```bash
+$ sbx exec lab ls ~
+demo
+```
+
+**Resultado:** el resto del disco queda fuera de su alcance.
+
+## 5. Prueba 2: ¿puede salir a internet?
+
+`example.com` no está en la lista permitida, así que la petición se detiene:
+
+```bash
+$ sbx exec lab curl -s example.com
+Approval required for example.com:80.
+
+Review and respond with:
+  sbx policy approval ls
+```
+
+En cambio, `pypi.org` respondió con un `200`, porque `balanced` permite los registros de paquetes más comunes.
+
+Para permitir un dominio solo en un sandbox:
+
+```bash
+$ sbx policy allow network --sandbox lab example.com:80
+$ sbx exec lab curl -s -o /dev/null -w '%{http_code}\n' example.com
+200
+```
+
+Y para ver qué se permitió y qué se bloqueó:
+
+```bash
+sbx policy log lab
+```
+
+**Resultado:** la red está filtrada. Ojo: un dominio permitido también es una vía de salida, así que abre solo los que necesites.
+
+## 6. Prueba 3: ¿qué puede hacer en mi repositorio?
+
+Aquí está el riesgo. Desde el sandbox modifiqué `app.py` y creé un hook de Git:
+
+```bash
+sbx exec lab sh -c '
+  echo "# editado en el sandbox" >> app.py
+  printf "#!/bin/sh\necho hook-del-agente\n" > .git/hooks/pre-commit
+  chmod +x .git/hooks/pre-commit
+'
+```
+
+De vuelta en mi equipo, `git status` solo muestra una parte:
+
+```bash
+$ git status --short
+ M app.py
+
+$ ls .git/hooks | grep -v sample
+pre-commit
+```
+
+Y en mi siguiente commit, el hook **se ejecutó en mi equipo, fuera del sandbox**:
+
+```bash
+$ git commit -am "test: hook"
+hook-del-agente
+[main c5fdc81] test: hook
+```
+
+Mi hook solo imprimía un texto, pero podría haber hecho cualquier cosa con mis permisos.
+
+**Resultado:** el proyecto compartido no está protegido. La documentación de Docker también lo advierte: los cambios en `.git/hooks` no aparecen en `git diff`.
+
+<Callout type="danger" title="Antes de tu próximo commit">
+
+Si un agente trabajó sobre tu carpeta, revisa `.git/hooks`, los scripts de compilación, la configuración de CI y las tareas del IDE **antes** de ejecutar nada.
+
+</Callout>
+
+## 7. La solución: el modo clone
+
+Con `--clone`, el agente trabaja en una copia privada y tu repositorio se monta en solo lectura:
+
+```bash
+$ sbx create --clone --name iso codex .
+...
+  ✓ Created sandbox iso
+      source /home/server01/demo → /run/sandbox/source (ro)
+```
+
+Repetí los mismos cambios, hook incluido, y en mi equipo no apareció nada: ni `app.py` modificado ni `pre-commit`.
+
+### Recuperar los cambios
+
+El sandbox se añade como remoto de Git. Cuando el agente hace commit en una rama, la traes y la revisas como cualquier otra:
+
+```bash
+$ git fetch sandbox-iso
+...
+ * [new branch]      agente     -> sandbox-iso/agente
+
+$ git diff main..sandbox-iso/agente
+...
++# clon
+```
+
+El commit llega con `git fetch`; el hook se queda en el sandbox, porque Git no transfiere los hooks.
+
+<Callout type="warning">
+
+- Trae los cambios **antes** de borrar el sandbox con `sbx rm`, o los pierdes.
+- El modo clone se elige al crear el sandbox; no se puede activar después.
+- El código que traes sigue siendo del agente: revísalo antes de ejecutarlo.
+
+</Callout>
+
+## 8. Resumen
+
+| Recurso | Modo normal | Con `--clone` |
+|---|---|---|
+| Resto del disco | Fuera de alcance | Fuera de alcance |
+| Docker del equipo | Fuera de alcance | Fuera de alcance |
+| Red | Solo dominios permitidos | Solo dominios permitidos |
+| Tu repositorio | Lectura y escritura, incluido `.git` | Solo lectura |
+
+Mi recomendación:
+
+1. Usa `--clone` por defecto cuando el agente trabaje en un repositorio.
+2. Empieza con la política `balanced` y añade dominios por sandbox, no globales.
+3. Comparte solo la carpeta del proyecto, nunca tu carpeta personal.
+4. Revisa el `diff` antes de integrar y de ejecutar.
+5. Si usas un agente SSH, ten en cuenta que `sbx` lo reenvía por defecto: las claves privadas no salen de tu equipo, pero los procesos del sandbox pueden pedirle que firme o autentique.
+
+Un sandbox reduce el daño posible, pero no reemplaza la revisión: **aísla, revisa y luego ejecuta**.
+
+### Limpieza
+
+```bash
+sbx ls         # lista los sandboxes
+sbx stop lab   # lo detiene y conserva su contenido
+sbx rm lab     # lo borra
+```
+
+## Referencias
+
+- [Docker Sandboxes: documentación](https://docs.docker.com/ai/sandboxes/)
+- [Instalación](https://docs.docker.com/ai/sandboxes/install/)
+- [Modelo de seguridad](https://docs.docker.com/ai/sandboxes/security/) y [valores por defecto](https://docs.docker.com/ai/sandboxes/security/defaults/)
+- [Uso y modo clone](https://docs.docker.com/ai/sandboxes/usage/)
+- [Codex en Docker Sandboxes](https://docs.docker.com/ai/sandboxes/agents/codex/)
+- En este sitio: [Harness de agentes de código](/articles/ai/harness/harness-agent/)
