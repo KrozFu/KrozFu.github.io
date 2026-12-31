@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/2d9l48r12dohh.css","style"]
+:HL["/_next/static/chunks/3013xw3v9k4s8.css","style"]
 :HL["/_next/static/media/SpaceGrotesk-s.p.427v8afe3oeog.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/brand/logo/krozfu-isotype-color.svg","image"]
 :HL["/brand/logo/krozfu-wordmark-white.svg","image"]
@@ -6,4 +6,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"c","k":"writeups/ctf-fluidattacks/2026-2/crypto/crumble-cookie/crumble-cookie","s":["api","articles","courses","en","og","writeups"]},"h":131136,"c":"$Q3"}]]
 1:[["children",{"s":"(es)","h":262192,"c":"$Q2"}]]
-0:{"b":"w5_2XYFCqZCqAOHIVaFDH","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"bzMFdvf7TIT5I235h7zJN","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
