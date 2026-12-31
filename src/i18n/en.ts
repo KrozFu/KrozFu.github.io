@@ -38,9 +38,8 @@ export const en: Dictionary = {
 
   homePage: {
     hero: {
-      greeting: "I'm",
       introduction:
-        ', a Software Engineer passionate about technology, with a strong focus on cybersecurity, servers, and infrastructure. Here I document real-world experiences so that you can learn from them too.',
+        'Software Engineer passionate about technology, with a strong focus on cybersecurity, servers, and infrastructure. Here I document real-world experiences so that you can learn from them too.',
       roles: 'Software Engineer · DevSecOps · Cybersecurity Researcher · Content Creator',
       writeups: 'Read writeups',
       courses: 'See courses',

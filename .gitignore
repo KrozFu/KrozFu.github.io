@@ -22,7 +22,5 @@ env/
 .env.local
 .env.*.local
 
-# Agents
-CLAUDE.md
-AGENTS.md
-.claude
+# Agents: the shared files are committed, the local settings are not
+.claude/settings.local.json
