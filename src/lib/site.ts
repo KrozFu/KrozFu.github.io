@@ -1,5 +1,6 @@
 export const site = {
   name: 'KrozFu',
+  author: 'Juan Carlos Charfuelan',
   url: 'https://krozfu.github.io',
 } as const;
 

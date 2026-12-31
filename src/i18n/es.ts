@@ -40,9 +40,8 @@ export const es = {
 
   homePage: {
     hero: {
-      greeting: 'Soy',
       introduction:
-        ', ingeniero de software con foco en ciberseguridad, servidores e infraestructura. Aquí documento lo que hago de verdad para que tú también lo aprendas.',
+        'Ingeniero de software con foco en ciberseguridad, servidores e infraestructura. Aquí documento lo que hago de verdad para que tú también lo aprendas.',
       roles: 'Ingeniero de software · DevSecOps · Investigador en ciberseguridad · Creador de contenido',
       writeups: 'Leer writeups',
       courses: 'Ver cursos',

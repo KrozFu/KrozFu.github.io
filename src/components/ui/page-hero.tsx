@@ -9,7 +9,7 @@ export interface PageHeroProps {
   title: ReactNode;
   /** Keeps old links to the title working */
   titleId?: string;
-  /** Above the title: breadcrumbs, or the lockup on the home page */
+  /** Above the title: breadcrumbs, or the prompt on the home page */
   before?: ReactNode;
   description?: ReactNode;
   /** Extra content under the description */

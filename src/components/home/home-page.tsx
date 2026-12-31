@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Prompt } from '@/components/brand/graphics';
-import { Lockup } from '@/components/brand/logo';
 import { ButtonLink } from '@/components/ui/button-link';
 import { EntryCard } from '@/components/ui/card';
 import { PageHero } from '@/components/ui/page-hero';
@@ -31,20 +30,12 @@ export function HomePage({ locale }: { locale: Locale }) {
       <PageHero
         background="hero"
         size="tall"
-        title={site.name}
+        title={site.author}
         titleId="krozfu"
-        before={
-          <>
-            <Lockup className="text-[0.625rem] sm:text-xs" />
-            <Prompt id="whoami" className="mt-12 mb-2 lg:mt-16">whoami</Prompt>
-          </>
-        }
+        before={<Prompt id="whoami" className="mb-2">whoami</Prompt>}
         description={
           <>
-            <p>
-              {hero.greeting} <strong className="font-semibold text-white">Juan Carlos Charfuelan</strong>
-              {hero.introduction}
-            </p>
+            <p>{hero.introduction}</p>
             <p className="mt-4 text-sm text-muted">{hero.roles}</p>
           </>
         }
